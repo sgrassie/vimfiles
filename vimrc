@@ -1,5 +1,8 @@
 runtime bundle/vim-pathogen/autoload/pathogen.vim
 
+"ALE replaced Syntastic. Git can leave the old folder behind when it updates an
+"existing clone, and the two plugins conflict, so never load it.
+let g:pathogen_disabled = ['syntastic']
 call pathogen#infect()
 
 "Where these files live: ~/.vim on Mac and Linux, ~/vimfiles on Windows
