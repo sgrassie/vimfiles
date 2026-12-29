@@ -2,6 +2,14 @@ runtime bundle/vim-pathogen/autoload/pathogen.vim
 
 call pathogen#infect()
 
+"Where these files live: ~/.vim on Mac and Linux, ~/vimfiles on Windows
+let s:vimfiles = fnamemodify(resolve(expand('<sfile>:p')), ':h')
+
+"Having a vimrc makes Vim skip its own defaults, so load them explicitly.
+"This has to come after pathogen, because it turns filetype detection on.
+unlet! g:skip_defaults_vim
+runtime defaults.vim
+
 colorscheme Sunburst
 
 if has("win32") || has("win64")
@@ -16,6 +24,20 @@ set cmdheight=2
 
 "prefer spaces over tabs...
 set tabstop=8 softtabstop=0 expandtab shiftwidth=4 smarttab
+
+"Searching: ignore case unless the pattern contains a capital
+set ignorecase smartcase hlsearch
+"Ctrl+L clears the search highlight as well as redrawing
+nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
+
+"Keep undo history between sessions
+if has('persistent_undo')
+    if !isdirectory(s:vimfiles . '/undo')
+        call mkdir(s:vimfiles . '/undo', 'p', 0700)
+    endif
+    let &undodir = s:vimfiles . '/undo//'
+    set undofile
+endif
 
 syntax enable 
 filetype plugin indent on
