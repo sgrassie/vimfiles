@@ -7,6 +7,7 @@ You might get some usage out of these, but I'm a relative vim newbie and I'm sti
 
 * Vim 9 or later. SuperTab turns itself off on older versions.
 * Optional: the [Hack](https://sourcefoundry.org/hack/) font for GUI Vim.
+* Optional: [ripgrep](https://github.com/BurntSushi/ripgrep#installation) for fast project search with `:grep` and CtrlP.
 * Optional: ctags for Tagbar on Mac and Linux. Windows uses the copy in `bin`.
 
 ## Installing

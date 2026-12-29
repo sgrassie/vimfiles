@@ -104,6 +104,17 @@ nmap <F9> :TagbarToggle<CR>
 
 set wildignore+=*\\tmp\\*,*.swp,*.zip,*.exe,*.class,*.swp,*/tmp/*
 
+"With ripgrep installed, :grep and CtrlP search the whole project and skip
+"anything in .gitignore. Without it they work as they always have.
+if executable('rg')
+    set grepprg=rg\ --vimgrep\ --smart-case
+    set grepformat=%f:%l:%c:%m
+    let g:ctrlp_user_command = 'rg --files --hidden --glob "!.git" --glob "!*.sw[a-p]" %s'
+    let g:ctrlp_use_caching = 0
+endif
+"Show the results of :grep when there are any
+autocmd QuickFixCmdPost grep,grepadd cwindow
+
 let g:vim_markdown_folding_disabled=1
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
