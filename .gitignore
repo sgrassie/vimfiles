@@ -1,4 +1,4 @@
 .local.vimrc
 *~
-*.swp
+*.sw[a-p]
 .netrwhist
