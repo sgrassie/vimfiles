@@ -1,6 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
+# Vim on Mac, Linux and WSL can't read scripts with Windows line endings
+*.vim    text eol=lf
+vimrc    text eol=lf
+gvimrc   text eol=lf
+*.spl    binary
+
 # Custom for Visual Studio
 *.cs     diff=csharp
 *.sln    merge=union
