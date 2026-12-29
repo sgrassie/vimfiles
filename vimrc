@@ -13,7 +13,9 @@ runtime defaults.vim
 colorscheme Sunburst
 
 if has("win32") || has("win64")
-    cd c:\dev\
+    if isdirectory('c:\dev')
+        cd c:\dev
+    endif
 endif
 
 set nocompatible
@@ -79,7 +81,7 @@ map <F1> <ESC>:NERDTreeToggle<RETURN>
 
 "TagBar stuff
 if has("win32") || has("win64")
-    let g:tagbar_ctags_bin = '~\vimfiles\bin\ctags.exe'
+    let g:tagbar_ctags_bin = s:vimfiles . '\bin\ctags.exe'
 endif
 
 "autocmd VimEnter * nested :call tagbar#autoopen(1)
