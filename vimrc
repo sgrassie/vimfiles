@@ -32,6 +32,14 @@ set cmdheight=2
 "prefer spaces over tabs...
 set tabstop=8 softtabstop=0 expandtab shiftwidth=4 smarttab
 
+"Extras that ship with Vim. Older versions lack some of them, so ignore errors.
+"comment: gcc toggles a comment. editorconfig: follow .editorconfig files.
+"matchit: % jumps between matching tags. hlyank: briefly highlight yanked text.
+silent! packadd! comment
+silent! packadd! editorconfig
+silent! packadd! matchit
+silent! packadd! hlyank
+
 "Searching: ignore case unless the pattern contains a capital
 set ignorecase smartcase hlsearch
 "Ctrl+L clears the search highlight as well as redrawing
@@ -95,6 +103,17 @@ endif
 nmap <F9> :TagbarToggle<CR>
 
 set wildignore+=*\\tmp\\*,*.swp,*.zip,*.exe,*.class,*.swp,*/tmp/*
+
+"With ripgrep installed, :grep and CtrlP search the whole project and skip
+"anything in .gitignore. Without it they work as they always have.
+if executable('rg')
+    set grepprg=rg\ --vimgrep\ --smart-case
+    set grepformat=%f:%l:%c:%m
+    let g:ctrlp_user_command = 'rg --files --hidden --glob "!.git" --glob "!*.sw[a-p]" %s'
+    let g:ctrlp_use_caching = 0
+endif
+"Show the results of :grep when there are any
+autocmd QuickFixCmdPost grep,grepadd cwindow
 
 let g:vim_markdown_folding_disabled=1
 
