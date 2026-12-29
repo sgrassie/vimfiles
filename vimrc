@@ -90,10 +90,12 @@ let g:vim_markdown_folding_disabled=1
 "when the first match contains parentheses.
 set noshowmatch
 
-"Super tab settings - uncomment the next 4 lines
+"SuperTab: use a file type's own completion where it has one, otherwise
+"complete from words in the open buffers. SuperTab needs Vim 9 or later.
 let g:SuperTabDefaultCompletionType = 'context'
-let g:SuperTabContextDefaultCompletionType = "<c-x><c-o>"
-let g:SuperTabDefaultCompletionTypeDiscovery = ["&omnifunc:<c-x><c-o>","&completefunc:<c-x><c-n>"]
+let g:SuperTabCompletionContexts = ['s:ContextText', 's:ContextDiscover']
+let g:SuperTabContextDiscoverDiscovery = ["&omnifunc:<c-x><c-o>", "&completefunc:<c-x><c-u>"]
+let g:SuperTabContextDefaultCompletionType = "<c-n>"
 let g:SuperTabClosePreviewOnPopupClose = 1
 
 "don't autoselect first item in omnicomplete, show if only one item (for preview)
