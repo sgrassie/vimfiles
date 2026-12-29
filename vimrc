@@ -45,7 +45,17 @@ filetype plugin indent on
 autocmd BufNewFile,BufReadPost *.cls set filetype=vb
 
 if has("gui_running")
-    set guifont=Hack:h10:cANSI
+    "The font syntax differs per platform. Later fonts are fallbacks.
+    if has("gui_win32")
+        set guifont=Hack:h10,Cascadia_Mono:h10,Consolas:h10
+        if has("directx")
+            set renderoptions=type:directx
+        endif
+    elseif has("gui_macvim")
+        set guifont=Hack-Regular:h12,Menlo-Regular:h12
+    elseif has("gui_gtk")
+        set guifont=Hack\ 10,Monospace\ 10
+    endif
 endif
 
 "au GUIEnter * simalt ~x "fullscreen ahead
