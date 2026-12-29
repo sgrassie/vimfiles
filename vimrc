@@ -2,7 +2,7 @@ runtime bundle/vim-pathogen/autoload/pathogen.vim
 
 call pathogen#infect()
 
-colorscheme sunburst
+colorscheme Sunburst
 
 if has("win32") || has("win64")
     cd c:\dev\
