@@ -16,7 +16,9 @@ runtime defaults.vim
 colorscheme Sunburst
 
 if has("win32") || has("win64")
-    if isdirectory('c:\dev')
+    "Only when no files were given: 'vim file.txt' has to open the file in the
+    "folder it was run from
+    if argc() == 0 && isdirectory('c:\dev')
         cd c:\dev
     endif
 endif
