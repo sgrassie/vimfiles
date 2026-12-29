@@ -55,14 +55,13 @@ set number
 let delimitMate_autoclose = 1
 let delimitMate_smart_quotes = 1
 
-"Mappings to move lines
-"From: https://vim.wikia.com/wiki/Moving_lines_up_or_down 
-nnoremap <A-j> :m .+1<CR>==
-nnoremap <A-k> :m .-2<CR>==
-inoremap <A-j> <Esc>:m .+1<CR>==gi
-inoremap <A-k> <Esc>:m .-2<CR>==gi
-vnoremap <A-j> :m '>+1<CR>gv=gv
-vnoremap <A-k> :m '<-2<CR>gv=gv
+"Ctrl+j and Ctrl+k move lines
+"Not Alt: Vim can't tell Alt+j and Alt+k from accented letters
+"From: https://vim.wikia.com/wiki/Moving_lines_up_or_down
+nnoremap <C-j> :m .+1<CR>==
+nnoremap <C-k> :m .-2<CR>==
+vnoremap <C-j> :m '>+1<CR>gv=gv
+vnoremap <C-k> :m '<-2<CR>gv=gv
 
 "NerdTree stuff
 let g:NERDTreeChDirMode = 2
