@@ -32,6 +32,14 @@ set cmdheight=2
 "prefer spaces over tabs...
 set tabstop=8 softtabstop=0 expandtab shiftwidth=4 smarttab
 
+"Extras that ship with Vim. Older versions lack some of them, so ignore errors.
+"comment: gcc toggles a comment. editorconfig: follow .editorconfig files.
+"matchit: % jumps between matching tags. hlyank: briefly highlight yanked text.
+silent! packadd! comment
+silent! packadd! editorconfig
+silent! packadd! matchit
+silent! packadd! hlyank
+
 "Searching: ignore case unless the pattern contains a capital
 set ignorecase smartcase hlsearch
 "Ctrl+L clears the search highlight as well as redrawing
